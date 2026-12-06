@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
 
-if [[ $# -eq 1 ]]; then
-    selected=$1
-else
-    selected=$(find ~/projects ~/cement -mindepth 1 -maxdepth 1 -type d 2> /dev/null | fzf --tmux center)
-fi
-
+selected=$(find ~/Projects ~/cement -mindepth 1 -maxdepth 1 -type d 2> /dev/null | fzf --tmux center)
 if [[ -z $selected ]]; then
     exit 0
 fi

@@ -1,0 +1,9 @@
+{
+  "defaultModel": "gpt-6.2-sol",
+  "defaultProvider": "openai-codex",
+  "defaultTools": ["+codemode"],
+  "fullscreenScrollbar": "hidden",
+  "hideThinkingBlock": true,
+  "quietStartup": true,
+  "packages": ["npm:pi-web-access"]
+}

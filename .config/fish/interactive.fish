@@ -19,6 +19,8 @@ alias untar='tar -zxvf '
 alias ..='cd ..'
 
 bind ctrl-f "tmux-sessionizer"
+bind ctrl-g "tmux-switcher"
+bind ctrl-b "branch-switcher"
 bind ctrl-e "nvim ."
 
 set -x FZF_DEFAULT_OPTS "

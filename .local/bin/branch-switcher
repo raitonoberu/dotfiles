@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
+
+list_merge_requests() {
+    glab api --paginate 'projects/:id/merge_requests?state=opened' |
+        jq -r '
+            def cyan: "\u001b[36m\(.)\u001b[0m";
+
+            .[]
+            | (.source_branch | cyan) as $branch
+            | (.title | gsub("[\r\n\t]"; " ")) as $title
+            | [.iid, "\($branch) \($title)"]
+            | join("\t")
+        '
+}
+
+selection=$(
+    list_merge_requests | fzf \
+        --tmux \
+        --ansi \
+        --delimiter='\t' \
+        --with-nth=2..
+) || {
+    status=$?
+    case "$status" in
+        1|130) exit 0 ;;
+        *) exit "$status" ;;
+    esac
+}
+
+[[ -z "$selection" ]] && exit 0
+
+glab mr checkout "${selection%%$'\t'*}"
